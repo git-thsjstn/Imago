@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Imago light visualizer</title>
+<meta name="claude:search" content="An audio visualizer that grows symmetrical bodies of light out of thousands of fine glowing strands. Play a built-in piece, your own files or a microphone, pick from fourteen scenes, bend the form by touch, and restyle every body part, colour and reaction. It looks like gold and copper long-exposure light sculptures on black. Also: music visualiser, VJ tool, generative art, sound sculpture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Italiana&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="The light form. Drag to turn or bend it, scroll or pinch to zoom, double-tap to send a burst through it."></canvas>
+
+<header id="top" class="ui">
+  <h1>Imago</h1>
+  <p id="now"><b id="nowName"></b><span id="nowNote"></span></p>
+  <div class="acts">
+    <button id="bUndo" class="ic" title="Undo (Ctrl Z)" aria-label="Undo" disabled></button>
+    <button id="bRedo" class="ic" title="Redo (Ctrl Shift Z)" aria-label="Redo" disabled></button>
+    <button id="bHelp" class="ic" title="Gestures and keys (?)" aria-label="Gestures and keys"></button>
+    <button id="bHide" class="ic" title="Hide controls (H)" aria-label="Hide controls"></button>
+    <button id="bFull" class="ic" title="Full screen (F)" aria-label="Full screen"></button>
+    <claude-share></claude-share>
+    <button id="bPanel" class="word" aria-expanded="false" aria-controls="panel" title="Style everything (P)">Style</button>
+  </div>
+</header>
+
+<nav id="shelf" class="ui" aria-label="Scenes"><div id="scenes"></div></nav>
+
+<aside id="panel" class="ui" aria-label="Style">
+  <div id="tabs" role="tablist"></div>
+  <div id="panes"></div>
+</aside>
+
+<footer id="bar" class="ui">
+  <div id="tools" role="radiogroup" aria-label="What touch does"></div>
+  <div id="deck">
+    <button id="bPlay" aria-label="Play" title="Play or pause (Space)"></button>
+    <div id="line">
+      <div id="meta"><b id="tTitle"></b><span id="tTime"></span></div>
+      <canvas id="seek" tabindex="0" role="slider" aria-label="Position in track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+    </div>
+    <div id="deckR">
+      <button id="bPrev" class="ic" aria-label="Previous track" title="Previous track"></button>
+      <button id="bNext" class="ic" aria-label="Next track" title="Next track"></button>
+      <button id="bMic" class="ic" aria-label="Use the microphone" title="Listen to the microphone" aria-pressed="false"></button>
+      <button id="bFile" class="word" title="Open audio files (O)">Your music</button>
+    </div>
+  </div>
+</footer>
+
+<input type="file" id="fAudio" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac" multiple hidden>
+<input type="file" id="fImage" accept="image/*" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="drop" aria-hidden="true"><b>Drop it here</b><span>Audio plays. A picture becomes the palette.</span></div>
+
+<dialog id="help" aria-labelledby="helpT">
+  <h2 id="helpT">Gestures and keys</h2>
+  <div class="two">
+    <dl id="helpG"></dl>
+    <dl id="helpK"></dl>
+  </div>
+  <button class="word" data-close>Close</button>
+</dialog>
+<dialog id="keep" aria-labelledby="keepT">
+  <h2 id="keepT"></h2>
+  <div id="keepBody"></div>
+  <p id="keepNote"></p>
+  <div class="btns"><button id="keepSave" class="word solid">Save</button><button class="word" data-close>Close</button></div>
+</dialog>
+<div id="fatal" hidden><h2>This browser can't draw the form</h2><p>Imago needs WebGL 2. Try a current version of Chrome, Edge, Firefox or Safari, and check that hardware acceleration is turned on.</p></div>
+
+<script src="js/shaders.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
