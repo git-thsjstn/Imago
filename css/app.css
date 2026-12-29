@@ -35,7 +35,8 @@ body.idle .ui,body.bare .ui{opacity:0;visibility:hidden;pointer-events:none}
 /* top */
 #top{top:0;left:0;right:0;display:flex;align-items:center;gap:20px;padding:calc(12px + var(--st)) calc(18px + var(--sr)) 26px calc(22px + var(--sl));background:linear-gradient(#000c,#0000);pointer-events:none}
 #top>*{pointer-events:auto}
-h1{font:400 30px/1 var(--show);letter-spacing:.01em}
+h1{display:flex;align-items:center;gap:9px;font:400 30px/1 var(--show);letter-spacing:.01em}
+#mark{height:1.2em;width:auto;flex:none;color:var(--glow);overflow:visible;transition:color .6s}
 #now{display:flex;align-items:baseline;gap:12px;flex:1;pointer-events:none}
 #now b{font-weight:500;white-space:nowrap}#now span{color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acts{display:flex;align-items:center;gap:2px}
@@ -170,6 +171,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-content:start}
 .rec{color:#ff8a70!important}
 
 /* a pane beside a chat, tablets and phones */
+@media(min-width:1081px){body.styling #bar{left:calc(204px + (100vw - 596px)/2);width:min(680px,calc(100vw - 628px))}}
 @media(max-width:1080px){
   #top{padding-left:calc(16px + var(--sl));padding-right:calc(12px + var(--sr));gap:12px}
   #shelf{top:auto;bottom:calc(98px + var(--sb));width:100%;padding:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-mask:none;mask:none;overscroll-behavior-x:contain}

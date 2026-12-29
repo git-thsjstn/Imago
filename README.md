@@ -1,3 +1,5 @@
+<img src="brand/icon-1024.png" width="120" alt="The Imago mark: a chrysalis of nested strands around one point of light">
+
 # Imago.
 
 An audio visualizer that grows symmetrical bodies of light from thousands of glowing strands: dust gathers into lines, lines into veils, in time with the music.
@@ -14,5 +16,7 @@ Open `index.html` in a browser, or serve this folder (`python3 -m http.server`) 
 | `js/audio.js` | Listening (spectrum, beat, tempo, note), the three built-in pieces, the harp |
 | `js/main.js` | State, undo, growth, touch, transitions, autopilot, poster, film |
 | `js/ui.js` | Every control |
+| `icons/`, `manifest.webmanifest` | Browser tab, home screen and app icons |
+| `brand/` | The logo: `logo.svg` for dark backgrounds, `logo-on-light.svg` for light ones, `mark.svg` alone, and PNGs |
 
 To add a scene, add a `scene(...)` entry to `js/scenes.js`. To add a slider, add a line to `IM.DIALS` there and read the value where it is used.

@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Imago light visualizer</title>
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Imago">
 <meta name="claude:search" content="An audio visualizer that grows symmetrical bodies of light out of thousands of fine glowing strands. Play a built-in piece, your own files or a microphone, pick from fourteen scenes, bend the form by touch, and restyle every body part, colour and reaction. It looks like gold and copper long-exposure light sculptures on black. Also: music visualiser, VJ tool, generative art, sound sculpture.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +20,7 @@
 <canvas id="gl" tabindex="0" aria-label="The light form. Drag to turn or bend it, scroll or pinch to zoom, double-tap to send a burst through it."></canvas>
 
 <header id="top" class="ui">
-  <h1>Imago</h1>
+  <h1><svg id="mark" viewBox="-132 -192 264 384" aria-hidden="true"><path d="M0 -180C158 -81 158 63 0 180C-158 63 -158 -81 0 -180ZM0 -172C78 -77 78 60 0 172C-78 60 -78 -77 0 -172Z" fill="none" stroke="currentColor" stroke-width="17" stroke-linejoin="round"/><circle cy="-36" r="27" fill="#fff"/></svg><span>Imago</span></h1>
   <p id="now"><b id="nowName"></b><span id="nowNote"></span></p>
   <div class="acts">
     <button id="bUndo" class="ic" title="Undo (Ctrl Z)" aria-label="Undo" disabled></button>
