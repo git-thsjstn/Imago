@@ -19,6 +19,6 @@ Open `index.html` in a browser, or serve this folder (`python3 -m http.server`) 
 | `icons/`, `manifest.webmanifest` | Browser tab, home screen and app icons |
 | `brand/` | The logo: `logo.svg` for dark backgrounds, `logo-on-light.svg` for light ones, `mark.svg` alone, PNGs, and `link-preview.jpg`, the picture shown when the address is shared |
 
-Add a scene's id to the address to open on it: `#mask`, `#regalia`, `#medusa`. `widget/` holds a picture of each scene for the Android home screen widget.
+Add a scene's id to the address to open on it: `#mask`, `#regalia`, `#medusa`. `android-widget/` is the code of the Android home screen widget, which runs inside the Claude app, and `widget/` holds the picture of each scene that it shows.
 
 To add a scene, add a `scene(...)` entry to `js/scenes.js`. To add a slider, add a line to `IM.DIALS` there and read the value where it is used.

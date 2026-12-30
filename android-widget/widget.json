@@ -1,0 +1,26 @@
+{
+  "harness": "2.0",
+  "platform": "android",
+  "name": "Imago Light Bodies",
+  "look": {
+    "level": 3,
+    "style": "Light portrait",
+    "manner": true,
+    "idea": "Which body of light is on now",
+    "hero": "the glowing scene itself, the scene's name under it",
+    "archetype": "picture",
+    "palette": "warm near-black ground, ivory ink, one accent in the tint of the scene's strands",
+    "type": "default, scene name Bold"
+  },
+  "hosts": [
+    "git-thsjstn.github.io"
+  ],
+  "connector": null,
+  "updates": [
+    {
+      "kind": "clock",
+      "origin": "inferred",
+      "every": 360
+    }
+  ]
+}
