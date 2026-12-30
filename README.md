@@ -16,6 +16,7 @@ Open `index.html` in a browser, or serve this folder (`python3 -m http.server`) 
 | `js/audio.js` | Listening (spectrum, beat, tempo, note), the three built-in pieces, the harp |
 | `js/main.js` | State, undo, growth, touch, transitions, autopilot, poster, film |
 | `js/ui.js` | Every control |
+| `android-wallpaper/` | A live wallpaper app for Android that draws the same scenes |
 | `icons/`, `manifest.webmanifest` | Browser tab, home screen and app icons |
 | `brand/` | The logo: `logo.svg` for dark backgrounds, `logo-on-light.svg` for light ones, `mark.svg` alone, PNGs, and `link-preview.jpg`, the picture shown when the address is shared |
 
