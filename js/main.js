@@ -14,6 +14,7 @@ const G = Object.assign({
   frame: 'free', poster: 'tall', caption: true, scene: 'chrysalis', tab: 'body',
 }, saved.g || {});
 G.eq = { sub: 1, bass: 1, low: 1, mid: 1, high: 1, air: 1, ...(G.eq || {}) }; if (!IM.QUALITY[G.quality]) G.quality = 'high'; if (!IM.SCENES.some(s => s.id === G.scene)) G.scene = 'chrysalis';
+const linked = () => { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); } catch (e) {} return IM.SCENES.some(s => s.id === h) ? h : ''; }; if (linked()) G.scene = linked();   // …/Imago/#mask opens on Mask
 const stores = store.works();
 const base = id => IM.clone(IM.SCENES.find(s => s.id === id));
 const docs = {}; for (const id in saved.docs || {}) { const d = IM.sanitize(saved.docs[id]); if (d && IM.SCENES.some(s => s.id === id)) docs[id] = d; }
@@ -187,7 +188,7 @@ let toastT = 0; A.toast = m => { const t = $('#toast'); t.textContent = m; t.cla
 
 /* ---------- start ---------- */
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); A.busy = true; A.toast('The graphics driver paused. Reloading the picture.'); setTimeout(() => location.reload(), 1200); });
-addEventListener('resize', () => A.resize()); document.addEventListener('visibilitychange', () => { last = performance.now(); });
+addEventListener('resize', () => A.resize()); addEventListener('hashchange', () => { if (linked() && A.doc && linked() !== A.doc.id) A.go(linked()); }); document.addEventListener('visibilitychange', () => { last = performance.now(); });
 const boot = () => { try { E.setImprint(dream()); A.doc = IM.clone(docs[G.scene] || base(G.scene)); A.snap = JSON.stringify(A.doc); E.setDrawn(A.doc.drawn); IM.UI(A); A.resize(); last = performance.now(); requestAnimationFrame(function first(n) { try { tick(n); wake(); } catch (e) { fatal(e); } }); } catch (e) { fatal(e); } };
 A.audio.on.track = () => { A.newTrack(); A.on.track && A.on.track(); }; A.audio.on.state = () => { wake(); A.on.state && A.on.state(); }; A.audio.on.error = m => A.toast(m); A.audio.on.scan = () => { A.whole(); A.on.track && A.on.track(true); };
 A.audio.on.end = () => { if (A.audio.source === 'file' && A.audio.list.length > 1) A.audio.next(1); else if (A.audio.source === 'file') { A.toast('The track is over. This is what it left behind.'); A.on.state && A.on.state(); } };
