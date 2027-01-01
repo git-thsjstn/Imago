@@ -168,8 +168,14 @@ A.poster = async () => {
 const fmt = A.fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 A.fileName = ext => ('Imago ' + A.audio.title + ' ' + A.doc.name).replace(/[^\p{L}\p{N} -]+/gu, '').replace(/\s+/g, '-').slice(0, 80) + '.' + ext;
 /* Saving goes through the claude.ai download bridge when hosted there, or a plain download on its own site. */
-let bridge = null; A.canSave = () => !!bridge || !A.inFrame; if (window.claude?.use) window.claude.use('downloads').then(d => { bridge = d; A.on.save && A.on.save(); }).catch(() => {});
-A.saveFile = async (name, blob) => { if (bridge) { try { await bridge.save({ filename: name, data: blob }); return 'saved'; } catch (e) { return e.code === 'declined' ? 'declined' : 'failed'; } } if (A.inFrame) return 'failed'; const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2e4); return 'saved'; };
+const phone = A.phone = window.ImagoApp || null;   // set only inside the Android app
+let bridge = null; A.canSave = () => !!phone || !!bridge || !A.inFrame; if (window.claude?.use) window.claude.use('downloads').then(d => { bridge = d; A.on.save && A.on.save(); }).catch(() => {});
+const toPhone = async (name, blob) => {
+  if (!phone.saveStart(name, blob.type)) return 'failed'; const step = 393216;   // a multiple of 3, so the pieces join
+  for (let i = 0; i < blob.size; i += step) { const b = new Uint8Array(await blob.slice(i, i + step).arrayBuffer()); let s = ''; for (let k = 0; k < b.length; k += 8192) s += String.fromCharCode.apply(null, b.subarray(k, k + 8192)); if (!phone.savePart(btoa(s))) return 'failed'; }
+  return phone.saveEnd() ? 'saved' : 'failed';
+};
+A.saveFile = async (name, blob) => { if (phone) return toPhone(name, blob); if (bridge) { try { await bridge.save({ filename: name, data: blob }); return 'saved'; } catch (e) { return e.code === 'declined' ? 'declined' : 'failed'; } } if (A.inFrame) return 'failed'; const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2e4); return 'saved'; };
 
 /* ---------- film ---------- */
 A.canFilm = !!(canvas.captureStream && window.MediaRecorder);

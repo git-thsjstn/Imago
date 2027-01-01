@@ -133,7 +133,11 @@ public final class SettingsActivity extends Activity {
         note("Android asks for the microphone permission here, because that is how it guards all sound. Imago only reads how loud the playing music is, note by note. It records nothing, and it has no internet access. Some phones do not let a wallpaper hear music; there it keeps breathing by itself.");
 
         title("Your own look");
-        note("In Imago, open Style, then Keep, and tap Copy this look. Paste it here.");
+        note("In the Imago visualizer, open Style, then Keep, and tap Use as my live wallpaper.");
+        Button open = button("Open the visualizer", false);
+        open.setOnClickListener(v -> startActivity(new Intent(this, VisualizerActivity.class)));
+        page.addView(open, wide(48));
+        note("Or paste a look code from the website, where the button is called Copy this look.");
         code = new EditText(this);
         code.setHint("imago:…");
         code.setHintTextColor(0xFF8A7F6E);
@@ -226,11 +230,14 @@ public final class SettingsActivity extends Activity {
         i.setAction(null);
     }
 
-    private void apply() {
-        prefs.edit().remove(Settings.FAULT).apply();
-        Intent i = new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, new ComponentName(this, ImagoWallpaper.class));
-        try { startActivity(i); } catch (ActivityNotFoundException | SecurityException e) {
-            try { startActivity(new Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER)); toast("Pick Imago in this list."); } catch (ActivityNotFoundException | SecurityException e2) { toast("This phone has no live wallpapers. Look for them in its own wallpaper settings."); }
+    private void apply() { set(this); }
+
+    /** Opens Android's own page for this live wallpaper, where the person decides. */
+    static void set(Activity from) {
+        Settings.of(from).edit().remove(Settings.FAULT).apply();
+        Intent i = new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, new ComponentName(from, ImagoWallpaper.class));
+        try { from.startActivity(i); } catch (ActivityNotFoundException | SecurityException e) {
+            try { from.startActivity(new Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER)); Toast.makeText(from, "Pick Imago in this list.", Toast.LENGTH_LONG).show(); } catch (ActivityNotFoundException | SecurityException e2) { Toast.makeText(from, "This phone has no live wallpapers. Look for them in its own wallpaper settings.", Toast.LENGTH_LONG).show(); }
         }
     }
 

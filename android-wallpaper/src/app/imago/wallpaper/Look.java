@@ -109,8 +109,12 @@ final class Look {
             if (out.size() > 400000) throw new IllegalArgumentException("too long");
         }
         inf.end();
-        JSONObject o = new JSONObject(new String(out.toByteArray(), StandardCharsets.UTF_8));
-        JSONObject keep = new JSONObject();     // only what a look is made of
+        return only(new JSONObject(new String(out.toByteArray(), StandardCharsets.UTF_8)));
+    }
+
+    /** Keeps only what a look is made of. */
+    static JSONObject only(JSONObject o) throws JSONException {
+        JSONObject keep = new JSONObject();
         for (Iterator<String> it = o.keys(); it.hasNext(); ) {
             String k = it.next();
             if ("id name fit anchor mirror d pal parts drawn".contains(k)) keep.put(k, o.get(k));
